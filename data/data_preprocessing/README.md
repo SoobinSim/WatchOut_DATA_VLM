@@ -44,7 +44,7 @@ XML 이벤트 시간 후보 생성
 
 ## 생성 산출물
 
-공개용 경로가 정리된 실제 산출물은 [`../data/manifests/processed/`](../data/manifests/processed/)에 있습니다.
+공개용 경로가 정리된 실제 산출물은 [`../manifests/processed/`](../manifests/processed/)에 있습니다.
 
 - `metadata_public.csv`, `video_info_public.csv`, `event_frames_public.csv`
 - `frames_metadata.csv`, `frames_metadata_300.csv`
@@ -53,14 +53,14 @@ XML 이벤트 시간 후보 생성
 - `vlm_inputs_16frames.json`, `vlm_inputs_300.json`
 - `vlm_output_schema.json`, `vlm_request_example.json`
 
-검증 리포트는 [`../validation/artifacts/`](../validation/artifacts/)에 있습니다.
+검증 리포트는 [`../../validation/artifacts/`](../../validation/artifacts/)에 있습니다.
 
 ## 확인된 데이터 구성
 
 - 기존 입력 산출물: 이상행동 300개 + 정상행동 100개
 - 영상별 VLM 참조: 16프레임
 - XML에서 자동 추출한 이벤트 구간은 후보이며, 수동 검토 전에는 확정 정답이 아님
-- 750개 선별·분할 기록은 [`../data/manifests/selection_750/`](../data/manifests/selection_750/)에 보존
+- 750개 선별·분할 기록은 [`../manifests/selection_750/`](../manifests/selection_750/)에 보존
 
 ## 실행 시 주의
 

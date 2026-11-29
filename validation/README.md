@@ -12,7 +12,7 @@
 | `validation/` | `validate_vlm_output.py` | VLM 출력 필드·시간·근거 검증 |
 | `VLM/` | `validate_vlm_output.py` | VLM 실행 계열의 출력 검증 |
 | `VLM/scripts/macstudio/` | `validate_vlm_output.py` | Mac Studio 배치 결과 검증 계열 |
-| `data_preprocessing/worker_pipeline/` | `validate_vlm_output.py` | worker pipeline 결과 검증 |
+| `data/data_preprocessing/worker_pipeline/` | `validate_vlm_output.py` | worker pipeline 결과 검증 |
 
 동일한 이름의 검증기가 여러 위치에 있는 것은 실험 시점별 입력 스키마가 달랐기 때문입니다. 재현할 때는 실행 코드와 같은 계열의 검증기를 사용합니다.
 

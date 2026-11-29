@@ -24,7 +24,7 @@ JSON/JSONL 구조 검증
 
 | 파트 | 문서 | 내용 |
 |---|---|---|
-| 데이터 전처리 | [`data_preprocessing/README.md`](data_preprocessing/README.md) | 선별, XML 이벤트 후보, 프레임, VLM 입력 생성 |
+| 데이터 전처리 | [`data/data_preprocessing/README.md`](data/data_preprocessing/README.md) | 선별, XML 이벤트 후보, 프레임, VLM 입력 생성 |
 | VLM 추론 | [`VLM/README.md`](VLM/README.md) | Qwen3-VL/MLX-VLM 실행 코드와 B0~B6 실험 |
 | 프롬프트 | [`VLM/prompts/README.md`](VLM/prompts/README.md) | Prompt A/B/C 및 B4/B5/B6 변형 |
 | 평가 | [`evaluation/README.md`](evaluation/README.md) | 추론 JSONL을 CSV 지표와 오류 분석으로 변환 |
@@ -45,8 +45,8 @@ JSON/JSONL 구조 검증
 
 ```text
 .
-├── data/                         # 경로를 정리한 생성 CSV/JSON/JSONL
-├── data_preprocessing/           # 기존 전처리 코드와 통합 worker pipeline
+├── data/                         # 생성 CSV/JSON/JSONL와 전처리 코드
+│   └── data_preprocessing/       # 기존 전처리 코드와 통합 worker pipeline
 ├── VLM/                          # 추론 코드, 프롬프트, 입력·결과 실험 기록
 ├── evaluation/                   # 평가 코드와 실제 결과 파일
 ├── validation/                   # 검증 코드와 보존된 검증 리포트
@@ -56,7 +56,7 @@ JSON/JSONL 구조 검증
 
 ## 라벨 표기 주의
 
-원본 데이터 분류와 실험 시점에 따라 유기 행동이 `dumping` 또는 `abandonment`로 표기되어 있습니다. `data_preprocessing`의 일부 worker prompt는 `dumping`을 사용하고, 기존 VLM prompt와 평가 CSV는 `abandonment`를 사용하는 기록이 있습니다. 두 표기를 하나의 정답 체계로 임의 변환하지 않고, 각 실험 산출물의 원래 표기를 보존했습니다.
+원본 데이터 분류와 실험 시점에 따라 유기 행동이 `dumping` 또는 `abandonment`로 표기되어 있습니다. `data/data_preprocessing`의 일부 worker prompt는 `dumping`을 사용하고, 기존 VLM prompt와 평가 CSV는 `abandonment`를 사용하는 기록이 있습니다. 두 표기를 하나의 정답 체계로 임의 변환하지 않고, 각 실험 산출물의 원래 표기를 보존했습니다.
 
 ## 공개 범위
 
