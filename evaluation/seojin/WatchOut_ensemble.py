@@ -26,7 +26,14 @@ from zipfile import BadZipFile, ZipFile
 
 
 TYPES = ("theft", "damage", "smoking", "abandonment")
+# Same model, prompts and inference code.
+# Difference: transformers 5.23.0 vs 5.24.0.
 PROTOCOL = "25ed4d84ee198ca6466690d4b08b88e5ca1748bdb5fd261656afd7cf9370b799"
+
+ALLOWED_PROTOCOLS = {
+    "25ed4d84ee198ca6466690d4b08b88e5ca1748bdb5fd261656afd7cf9370b799",
+    "3b7bfe7501df4efc7da8ebf983234673469d46390cdb9575a581ec38553bbb4f",
+}
 CAMERA = re.compile(r"_([A-Z]{3})_(\d{2}-\d{2})_(\d{2})-(\d{2})-(\d{2})_(C[A-Z])_RGB_")
 STAGES = ("single_camera", "camera_plus_legacy", "plus_own_observe", "ensemble")
 
@@ -80,10 +87,12 @@ def add_prediction(dest, vid, value):
 def load_primary(path, count):
     pred = {}
     abstained = {}
+    protocols = set()
     with primary_stream(path) as (stream, is_csv):
         rows = csv.DictReader(stream) if is_csv else json_lines(stream)
         for row in rows:
-            if row.get("protocol_sha256") != PROTOCOL:
+            protocols.add(row.get("protocol_sha256"))
+            if row.get("protocol_sha256") not in ALLOWED_PROTOCOLS:
                 raise ValueError("공통 B5→B4 실행기의 최종 결과와 프로토콜 SHA가 다릅니다.")
             if is_csv:
                 if row["decision"] not in {"alert", "no_event", "unclear"}:
@@ -101,7 +110,7 @@ def load_primary(path, count):
             add_prediction(abstained, row["video_id"], hold)
     if count <= 0 or len(pred) != count:
         raise ValueError(f"최종 고유 영상 {len(pred)}개, 지정한 --count {count}개. 담당 테스트셋을 확인하세요.")
-    return pred, abstained
+    return pred, abstained, sorted(protocols)
 
 
 def auxiliary(path, role, ids):
@@ -300,7 +309,7 @@ def main():
     parser.add_argument("--count", type=int, default=150)
     parser.add_argument("--out", type=Path, default=Path.cwd(), help="결과 폴더를 새로 만들 상위 폴더")
     args = parser.parse_args()
-    base, abstained = load_primary(args.final, args.count)
+    base, abstained, protocols = load_primary(args.final, args.count)
     b0, b1, obs = [auxiliary(path, role, base) for path, role in [(args.b0,"B0"),(args.b1,"B1"),(args.observe,"observe")]]
     cameras = {v:camera_key(v) for v in base}
     stages, details = combine(base, b0, b1, obs, cameras)
@@ -308,7 +317,7 @@ def main():
     queue, groups = make_queue(cameras, final, abstained, details)
     alert_groups = sum(r["목록"]=="경보" for r in queue)
     coverage = dict(final=len(base), B0=len(b0), B1=len(b1), observe=len(obs), primary_abstained=sum(abstained.values()))
-    report = dict(protocol_sha256=PROTOCOL, camera_window_seconds=3, coverage=coverage,
+    report = dict(protocol_sha256=protocols[0] if len(protocols) == 1 else None, protocol_sha256_list=protocols, camera_window_seconds=3, coverage=coverage,
                   supplied={k:getattr(args,k) is not None for k in ("b0","b1","observe")},
                   owner_queue=dict(groups=len(groups), alerted_videos=sum(map(bool,final.values())),
                                    alert_groups=alert_groups, hold_only_groups=len(queue)-alert_groups))
